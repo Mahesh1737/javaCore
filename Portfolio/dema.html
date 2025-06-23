@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typing Animation</title>
+  <style>
+    .typing-container {
+      font-family: monospace;
+      font-size: 24px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid;
+      width: fit-content;
+
+      animation: typing 3s steps(12) forwards, blink-caret 0.5s step-end infinite alternate;
+    }
+
+    @keyframes typing {
+      from { width: 0ch }
+      to { width: 12ch } /* Adjust '12ch' based on your name length */
+    }
+
+    @keyframes blink-caret {
+      50% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="typing-container">Mahesh Kumar</div>
+
+</body>
+</html>

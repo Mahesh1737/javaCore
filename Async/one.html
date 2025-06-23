@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asyn operation</title>
+</head>
+
+<body>
+    <h1>More & Sons</h1>
+    <p id="time"></p>
+    <div class="container" style="display:flex;">
+        <button id="start">start</button>
+        <button id="stop" style="margin-left: 5px;">stop</button>
+    </div>
+</body>
+<script>
+    const name = setTimeout(function () {
+        console.log('mahesh');
+    }, 3000);
+
+    let localeTime = document.querySelector('#time');
+
+    let time;
+    let start = document.querySelector('#start');
+    start.addEventListener('click', function(){
+        time = setInterval(function () {
+            let date = new Date();
+            console.log(date);
+            localeTime.innerHTML = date.toLocaleTimeString();
+        }, 1000)
+        
+    })
+
+    document.querySelector('#stop').addEventListener('click', function () {
+        clearTimeout(name);
+        clearInterval(time);
+        console.log('Timeout and TimeInterval is cleared');
+    })
+</script>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object Module</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <div class="parent">
+        <!-- this is the comment -->
+        <div class="day">Monday</div>
+        <div class="day">Tuesday</div>
+        <div class="day">Saturday</div>
+        <div class="day">Sunday</div>
+    </div>
+    <script>
+        const parent = document.querySelector('.parent');
+        console.log(parent);
+        console.log(parent.children);
+        parentArr = Array.from(parent.children);
+        parentArr.forEach((element) => {
+            // console.log(element.innerHTML);
+        });
+
+        for (let i = 0; i < parent.children.length; i++) {
+            // console.log(parent.children[i].innerHTML)
+            parent.children[i].style.color = 'green';
+            
+        }
+
+        // console.log(parent.firstElementChild.innerHTML);
+        // console.log(parent.lastElementChild.innerHTML);
+        // console.log(parent.childNodes);
+
+        const dayOne = document.querySelector('.day');
+        console.log(dayOne);
+        console.log(dayOne.parentElement);
+        console.log(dayOne.nextElementSibling)
+
+    </script>
+</body>
+</html>

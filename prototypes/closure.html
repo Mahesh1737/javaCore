@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexical scoping and Closure</title>
+</head>
+
+<body>
+    <button id="orangeColor">Orange</button>
+    <button id="greenColor">Green</button>
+</body>
+<script>
+
+    // document.getElementById('orangeColor').onclick = function(){
+    //     document.body.style.backgroundColor = 'orange';
+    // }
+    // document.getElementById('greenColor').onclick = function(){
+    //     document.body.style.backgroundColor = 'green';
+    // }
+    
+    function clickHandler(color) {
+        
+        return function(){
+            document.body.style.backgroundColor = `${color}`;
+        }
+    }
+    
+    document.getElementById('orangeColor').onclick = clickHandler('orange');
+    document.getElementById('greenColor').onclick = clickHandler('green');
+
+
+</script>
+
+</html>

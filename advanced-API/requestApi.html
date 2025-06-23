@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Api request using AJAX</title>
+</head>
+<body>
+    <div class="data">
+
+    </div>
+</body>
+<script>
+    let data = document.querySelector('.data');
+    const img = document.createElement('img');
+    const xhr = new XMLHttpRequest();
+    const apiRequest = 'https://api.github.com/users/Mahesh1737';
+    xhr.onreadystatechange = function(){
+        switch(xhr.readyState){
+            case 0: console.log('Request is not initianlized');
+            break;
+            case 1: console.log('Open method is called');
+            break;
+            case 2: console.log('Request is is recieved by the server');
+            break;
+            case 3: console.log('Processing...');
+            break;
+            case 4: console.log('Respond has been send');
+            console.log(typeof this.responseText)
+            let data1 = JSON.parse(this.responseText);
+            console.log(this.responseText);
+            console.log(typeof data1);
+            console.log(data1.login);
+            data.innerHTML = `${data1.login}`;
+            // data.innerHTML = `${this}`;
+
+            img.src = `${data1.avatar_url}`;
+            
+            data.appendChild(img);
+            
+
+            break;
+        }
+
+    }
+    xhr.open('get',apiRequest, true);
+    xhr.send();
+
+</script>
+</html>

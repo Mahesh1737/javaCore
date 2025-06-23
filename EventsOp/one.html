@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event handling</title>
+</head>
+
+<body>
+    <div id="root" style="background-color: red;">
+        <ul id="child-1" style="background-color: green;">
+            <li><p id="child-2-1" style="background-color: yellow;">This is the content</p></li>
+            <li><p id="child-2-2" style="background-color: blue;">This is the content</p></li>
+            <li><a class="google" href="https://google.com/">google</a></li>
+        </ul>
+    </div>
+    <script>
+        document.querySelector('#root').addEventListener('click', function (e) {
+            console.log(e.target);
+            console.log("root is clicked");
+            
+        }, true)
+
+        document.querySelector('#child-2-2').addEventListener('click', function (e) {
+            console.log(e.target.parentNode);
+            console.log("child-2-2 is clicked");
+            let removeTheElement = e.target.parentNode;
+            removeTheElement.remove();
+        }, true)
+        
+        document.querySelector('.google').addEventListener('click', function(e){
+            e.preventDefault();
+            // console.log(e);
+            let removeTheElement = e.target.parentNode;
+            removeTheElement.remove();
+            console.log('google is clicked');
+        },true)
+
+    </script>
+</body>
+
+</html>

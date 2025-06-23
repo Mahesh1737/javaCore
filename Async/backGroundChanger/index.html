@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Background color changer</title>
+</head>
+
+<body>
+    <h1>Background color changer on start and stop when click on stop</h1>
+    <div class="container" style="display:flex;">
+        <button id="start">start</button>
+        <button id="stop" style="margin-left: 5px;">stop</button>
+    </div>
+</body>
+<script>
+    let start = document.querySelector('#start');
+    let stop = document.querySelector('#stop');
+
+    let colorChanger = function(){
+        let hex = "0123456789ABCDEF";
+        let color = "#";
+        for(let i=0;i<6;i++){
+            color+= hex[Math.floor(Math.random()*16)];
+        }
+        return color;
+    }
+
+    let change;
+    start.addEventListener('click', function(){
+        if(!change){
+
+            change = setInterval(function(){
+                console.log("started to changing the background color");
+                document.body.style.backgroundColor = colorChanger();
+            },1000);
+        }
+    })
+
+    stop.addEventListener('click', function(){
+        clearInterval(change);
+        change=null;
+    })
+
+    // function randomNumber(){
+    //     console.log(Math.floor(Math.random()*16));
+    // }
+
+    // randomNumber();
+</script>
+
+</html>

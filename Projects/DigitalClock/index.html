@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital clock</title>
+    <style>
+        *{
+            box-sizing: border-box;
+        }
+        body{
+            background-color: #212121;
+            height: 100vh;
+            width: 100%;
+            color: #fff;
+            display: flex;
+            justify-content:center;
+            align-items: center;
+            text-align: center;
+        }
+        #banner{
+            font-weight: 800;
+            font-size: 3rem;
+        }
+        #clock{
+            align-items: center;
+            width: 20rem;
+            height: 5rem;   
+            font-size: 3rem;
+            /* height: px; */
+            /* padding: 4px; */
+            /* background-color: yellow; */
+            border: 1px solid white;
+            text-align: center;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="center">
+        <div id="banner"><span>Local time</span></div>
+        <div id="clock"></div>
+    </div>
+</body>
+<script src="script.js"></script>
+</html>
