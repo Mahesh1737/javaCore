@@ -1,21 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE root[
-    <!ENTITY greetings "Welcome to my profile">
-    
-    <!ELEMENT root (child,age,city)>
+<[CDATA[some text with <special> character]]>
+<!DOCTYPE root [
+    <!ELEMENT root (child,age)>
     <!ELEMENT child (#PCDATA)>
     <!ELEMENT age (#PCDATA)>
-    <!ELEMENT city (#PCDATA)>
-    <!ELEMENT message (#PCDATA)>
 ]>
-
-<root>F
-<child>Mahesh More</child>
+<root>
+<child>Mahesh more</child>
 <age>22</age>
-<city>Nashik</city>
-<class>FyMca</class>
-<percentage>80 &lt; 100</percentage>
-<message>&greetings;</message>
-<emoji>&#169;</emoji>
-<emoji>&#128513;</emoji>
 </root>

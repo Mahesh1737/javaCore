@@ -85,4 +85,4 @@ userBook = books.filter((item)=> {
     return item.publish >= 1998 && item.genre === 'Science'
 })
 
-console.log(userBook);
+// console.log(userBook);
